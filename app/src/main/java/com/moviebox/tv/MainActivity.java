@@ -62,6 +62,10 @@ public class MainActivity extends AppCompatActivity {
                 pb.redirectErrorStream(true);
                 Map<String, String> env = pb.environment();
                 env.put("HOME", homeDir.getAbsolutePath());
+                    env.put("XDG_CONFIG_HOME", homeDir.getAbsolutePath());
+                    env.put("XDG_CACHE_HOME", getCacheDir().getAbsolutePath());
+                    env.put("XDG_DATA_HOME", homeDir.getAbsolutePath());
+                    env.put("RUST_BACKTRACE", "1");
                 env.put("TMPDIR", getCacheDir().getAbsolutePath());
                 env.put("PATH", binDir.getAbsolutePath() + ":/system/bin:/system/xbin");
                 env.put("TERM", "dumb");
