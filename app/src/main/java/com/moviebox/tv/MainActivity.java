@@ -72,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
                 env.put("NO_COLOR", "1");
                 env.put("MOVIEBOX_PLAYER", "android");
                 env.put("MOVIEBOX_NO_IMAGE", "1");
+                    env.put("MOVIEBOX_LOG", "trace");
 
                 process = pb.start();
                 processIn = process.getOutputStream();
