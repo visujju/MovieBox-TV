@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="true" />
-    <application
+    <application android:extractNativeLibs="true"
         android:allowBackup="true"
         android:label="MovieBox TV"
         android:banner="@drawable/banner"
