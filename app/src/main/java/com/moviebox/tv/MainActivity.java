@@ -57,7 +57,8 @@ public class MainActivity extends AppCompatActivity {
                     bridge.setExecutable(true);
                 }
 
-                ProcessBuilder pb = new ProcessBuilder(binPath);
+                String ptyPath = getApplicationInfo().nativeLibraryDir + "/libptyrun.so";
+                    ProcessBuilder pb = new ProcessBuilder(ptyPath, binPath);
                 pb.directory(homeDir);
                 pb.redirectErrorStream(true);
                 Map<String, String> env = pb.environment();
@@ -68,7 +69,8 @@ public class MainActivity extends AppCompatActivity {
                     env.put("RUST_BACKTRACE", "1");
                 env.put("TMPDIR", getCacheDir().getAbsolutePath());
                 env.put("PATH", binDir.getAbsolutePath() + ":/system/bin:/system/xbin");
-                env.put("TERM", "dumb");
+                env.put("TERM", "xterm-256color");
+                    env.put("LD_PRELOAD", getApplicationInfo().nativeLibraryDir + "/libfix.so");
                 env.put("NO_COLOR", "1");
                 env.put("MOVIEBOX_PLAYER", "android");
                 env.put("MOVIEBOX_NO_IMAGE", "1");
